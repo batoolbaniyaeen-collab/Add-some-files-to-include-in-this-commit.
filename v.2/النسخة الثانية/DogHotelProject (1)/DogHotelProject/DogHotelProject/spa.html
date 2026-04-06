@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صالة الحلاقة | Loving Homes</title>
+    <style>
+        :root { --أصلي: #2c3e50; --تميز: #9b59b6; --ثانوي: #3498db; --خلفية: #f4f7f6; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--خلفية); transition: 0.3s; font-size: 16px; }
+        
+        .رأس { 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("images/header.jpg") center/cover; 
+            height: 300px; display: flex; align-items: center; justify-content: center; color: white; 
+        }
+        .شعار { 
+            width: 120px; 
+            transition: 0.4s; 
+            cursor: pointer; 
+        }
+        .شعار:hover { 
+            transform: scale(1.2); 
+        }
+        .منيو { background: white; padding: 10px; display: flex; justify-content: center; gap: 10px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.1); flex-wrap: wrap; }
+        .منيو a { text-decoration: none; color: var(--أصلي); font-weight: bold; padding: 5px 12px; border-radius: 15px; transition: 0.3s; }
+        .منيو a:hover, .نشط { background: var(--تميز); color: white !important; }
+
+        .تحكم { position: fixed; left: 15px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 100; }
+        .تحكم button { background: var(--تميز); color: white; border: none; padding: 10px; border-radius: 50%; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .تحكم button:hover { transform: scale(1.1); background: var(--أصلي); }
+        
+        .حاوية { max-width: 1000px; margin: auto; padding: 20px; }
+        .شبكة { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .بطاقة { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: right; transition: 0.3s; }
+        .بطاقة:hover { transform: translateY(-5px); }
+        .بطاقة img { width: 100%; height: 180px; object-fit: cover; }
+        .محتوى { padding: 15px; }
+        .محتوى h3 { color: var(--أصلي); border-right: 4px solid var(--تميز); padding-right: 8px; }
+        .زر { display: block; background: linear-gradient(135deg, var(--ثانوي), var(--تميز)); color: white; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: 0.3s; }
+        .زر:hover { opacity: 0.9; transform: scale(1.02); }
+
+        .فوتر { background: var(--أصلي); color: white; text-align: center; padding: 30px 20px; margin-top: 40px; }
+        .فوتر a { color: white; text-decoration: none; margin: 0 10px; font-weight: bold; transition: 0.3s; }
+        
+        .فوتر a:hover { 
+            color: var(--ثانوي) !important; 
+        }
+        .فوتر p { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <audio id="صوت"><source src="audio/welcome.mp3" type="audio/mpeg"></audio>
+    
+    <header class="رأس">
+        <div>
+            <a href="index.html"><img src="images/logo.png" class="شعار"></a>
+            <h1>صالة الحلاقة</h1>
+        </div>
+    </header>
+    <nav class="منيو">
+        <a href="index.html">الرئيسية</a>
+        <a href="rooms.html">الغرف</a>
+        <a href="spa.html" class="نشط">الحلاقة</a>
+        <a href="vet.html">البيطرة</a>
+        <a href="outdoor.html">الأنشطة</a>
+        <a href="packages.html">الحزم</a>
+        <a href="custom.html">المخصصة</a>
+        <a href="contact.html">اتصل بنا</a>
+        <a href="booking.html">حجز</a>
+    </nav>
+    <div class="تحكم">
+        <button onclick="تبديل_الصوت()">🔊</button>
+        <button onclick="تعديل(2)">A+</button>
+        <button onclick="تعديل(-2)">A-</button>
+        <button onclick="تبديل_القراءة()">📖</button>
+    </div>
+    <section class="حاوية" id="نص">
+        <div class="شبكة">
+            <div class="بطاقة"><img src="images/room1.jpg"><div class="محتوى"><h3>حلاقة احترافية</h3><p>قص شعر وتصفيف لكلبك بأحدث الأدوات.</p><a href="booking.html" class="زر">احجز الآن</a></div></div>
+            <div class="بطاقة"><img src="images/bath.jpg"><div class="محتوى"><h3>استحمام وتدليك</h3><p>شامبو طبيعي وتدليك مريح لفرو كلبك.</p><a href="booking.html" class="زر">احجز الآن</a></div></div>
+            <div class="بطاقة"><img src="images/care.jpg"><div class="محتوى"><h3>عناية كاملة</h3><p>تقليم أظافر وتنظيف أسنان وأذنين.</p><a href="booking.html" class="زر">احجز الآن</a></div></div>
+        </div>
+    </section>
+    <footer class="فوتر">
+        <p>تابعنا على مواقع التواصل الاجتماعي</p>
+        <div class="روابط-التواصل">
+            <a href="https://www.facebook.com" target="_blank">Facebook</a> 
+            <a href="https://www.instagram.com" target="_blank">Instagram</a> 
+            <a href="https://www.twitter.com" target="_blank">Twitter</a> 
+            <a href="https://www.whatsapp.com" target="_blank">WhatsApp</a>
+        </div>
+        <p>© 2026 Loving Homes - جميع الحقوق محفوظة</p>
+    </footer>
+    <script>
+        let حجم = 16;
+        function تعديل(قيمة) { 
+            حجم += قيمة; 
+            document.body.style.fontSize = حجم + "px"; 
+        }
+        function تبديل_الصوت() {
+            let ملف_الصوت = document.getElementById("صوت");
+            if (ملف_الصوت.paused) {
+                ملف_الصوت.play();
+            } else {
+                ملف_الصوت.pause();
+                ملف_الصوت.currentTime = 0; 
+            }
+        }
+        function تبديل_القراءة() {
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+            } else {
+                let نص_للقراءة = document.getElementById("نص").innerText;
+                let س = new SpeechSynthesisUtterance(نص_للقراءة);
+                س.lang = "ar-SA";
+                window.speechSynthesis.speak(س);
+            }
+        }
+    </script>
+</body>
+</html>

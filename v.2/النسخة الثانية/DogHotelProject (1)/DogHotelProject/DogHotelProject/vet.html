@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البيطرة | Loving Homes</title>
+    <style>
+        :root { --أساسي: #2c3e50; --صحي: #27ae60; --خلفية: #f8fafc; --أزرق-تفاعل: #3498db; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--خلفية); transition: 0.3s; font-size: 16px; }
+
+        .رأس { 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=1350') center/cover; 
+            padding: 60px 20px; text-align: center; color: white; border-bottom: 5px solid var(--صحي); 
+        }
+        .شعار { 
+            width: 140px; 
+            transition: 0.4s; 
+            cursor: pointer; 
+        }
+        .شعار:hover { 
+            transform: scale(1.1); 
+        }
+        .منيو { background: white; padding: 10px; display: flex; justify-content: center; gap: 10px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.1); flex-wrap: wrap; }
+        .منيو a { text-decoration: none; color: var(--أساسي); font-weight: bold; padding: 6px 15px; border-radius: 20px; transition: 0.3s; }
+        .منيو a:hover, .نشط { background: var(--صحي); color: white !important; }
+
+        .تحكم { position: fixed; left: 15px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 100; }
+        .تحكم button { background: var(--صحي); color: white; border: none; padding: 12px; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: 0.3s; }
+        .تحكم button:hover { transform: scale(1.1); background: var(--أساسي); }
+
+        .قسم { max-width: 1000px; margin: auto; padding: 40px 20px; }
+        .شبكة { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .بطاقة { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.05); text-align: center; transition: 0.3s; }
+        .بطاقة:hover { transform: translateY(-10px); }
+        .بطاقة img { width: 100%; height: 180px; object-fit: cover; }
+        .محتوى { padding: 20px; }
+        .زر { display: inline-block; background: var(--صحي); color: white; padding: 8px 25px; border-radius: 20px; text-decoration: none; font-weight: bold; margin-top: 10px; transition: 0.3s; }
+        .زر:hover { background: var(--أساسي); }
+
+        .فوتر { background: var(--أساسي); color: white; text-align: center; padding: 25px; margin-top: 40px; }
+        .روابط a { color: white; margin: 0 10px; text-decoration: none; font-size: 16px; transition: 0.3s; font-weight: bold; }
+        
+        .روابط a:hover { 
+            color: var(--أزرق-تفاعل) !important; 
+            text-decoration: underline; 
+        }
+    </style>
+</head>
+<body>
+    <audio id="ملف_الصوت"><source src="audio/welcome.mp3"></audio>
+    
+    <header class="رأس">
+        <a href="index.html"><img src="images/logo.png" class="شعار"></a>
+        <h1>الخدمات البيطرية</h1>
+        <p>رعاية صحية متكاملة لكلبك</p>
+    </header>
+    
+    <nav class="منيو">
+        <a href="index.html">الرئيسية</a>
+        <a href="rooms.html">المرافق</a>
+        <a href="spa.html">صالة الحلاقة</a>
+        <a href="vet.html" class="نشط">البيطرة</a>
+        <a href="outdoor.html">الأنشطة</a>
+        <a href="packages.html">الحزم</a>
+        <a href="custom.html">المخصصة</a>
+        <a href="contact.html">اتصل بنا</a>
+        <a href="booking.html">حجز</a>
+    </nav>
+    
+    <div class="تحكم">
+        <button onclick="تبديل_الصوت()">🔊</button>
+        <button onclick="تعديل(2)">A+</button>
+        <button onclick="تعديل(-2)">A-</button>
+        <button onclick="تبديل_القراءة()">📖</button>
+    </div>
+    
+    <section class="قسم" id="منطقة_النص">
+        <div class="شبكة">
+            <div class="بطاقة"><img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee"><div class="محتوى"><h3>الفحص الطبي</h3><p>فحص شامل لمتابعة حالة الكلب الصحية.</p><a href="booking.html" class="زر">حجز</a></div></div>
+            <div class="بطاقة"><img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97"><div class="محتوى"><h3>العلاج المتخصص</h3><p>علاج بإشراف أطباء بيطريين متخصصين.</p><a href="booking.html" class="زر">حجز</a></div></div>
+            <div class="بطاقة"><img src="https://images.unsplash.com/photo-1558788353-f76d92427f16"><div class="محتوى"><h3>التطعيمات</h3><p>تطعيمات كاملة للحماية من الأمراض.</p><a href="booking.html" class="زر">حجز</a></div></div>
+        </div>
+    </section>
+    
+    <footer class="فوتر">
+        <div class="روابط">
+            <p>تابعنا على مواقع التواصل الاجتماعي</p>
+            <a href="https://www.facebook.com" target="_blank">Facebook</a>
+            <a href="https://www.instagram.com" target="_blank">Instagram</a>
+            <a href="https://www.twitter.com" target="_blank">Twitter</a>
+            <a href="https://www.whatsapp.com" target="_blank">WhatsApp</a>
+        </div>
+        <p>&copy; 2026 لوفينج هومز - الرعاية الصحية</p>
+    </footer>
+
+    <script>
+        let حجم_الخط = 16;
+        function تعديل(قيمة) { 
+            حجم_الخط += قيمة; 
+            document.body.style.fontSize = حجم_الخط + "px"; 
+        }
+
+        function تبديل_الصوت() {
+            let صوت = document.getElementById("ملف_الصوت");
+            if (صوت.paused) {
+                صوت.play();
+            } else {
+                صوت.pause();
+                صوت.currentTime = 0; 
+            }
+        }
+        function تبديل_القراءة() {
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+            } else {
+                let نص = document.getElementById("منطقة_النص").innerText;
+                let س = new SpeechSynthesisUtterance(نص);
+                س.lang = "ar-SA";
+                window.speechSynthesis.speak(س);
+            }
+        }
+    </script>
+</body>
+</html>

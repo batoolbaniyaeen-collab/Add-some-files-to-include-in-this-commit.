@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوفينج هومز - الحزم</title>
+    <style>
+        :root { --أصل: #2c3e50; --فرع: #e67e22; --أزرق: #3498db; }
+        body { font-family: sans-serif; margin: 0; background: #fdfdfd; transition: 0.3s; font-size: 16px; }
+        
+        header { 
+            background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=800') center/cover; 
+            color: white; padding: 50px 20px; text-align: center; border-bottom: 5px solid var(--فرع); 
+        }
+        .شعار { width: 120px; transition: 0.3s; }
+        .شعار:hover { transform: scale(1.1); }
+        
+        nav { background: white; padding: 10px; position: sticky; top: 0; display: flex; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 10; flex-wrap: wrap; }
+        nav a { text-decoration: none; color: var(--أصل); font-weight: bold; margin: 5px 10px; padding: 5px 15px; border-radius: 20px; }
+        nav a:hover, .نشط { background: var(--فرع); color: white !important; }
+
+        .تحكم { position: fixed; left: 15px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 1000; }
+        .تحكم button { background: var(--فرع); color: white; border: none; padding: 10px; border-radius: 50%; cursor: pointer; transition: 0.3s; }
+        .تحكم button:hover { transform: scale(1.1); background: var(--أصل); }
+
+        .شبكة { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 40px; max-width: 1100px; margin: auto; }
+        .بطاقة { background: white; border-radius: 15px; padding: 25px; text-align: center; border: 1px solid #eee; transition: 0.3s; position: relative; }
+        .بطاقة:hover { transform: translateY(-5px); border-color: var(--فرع); }
+        .مميزة { border: 2px solid var(--فرع); background: #fffcf9; transform: scale(1.05); }
+        .شارة { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: var(--فرع); color: white; padding: 2px 15px; border-radius: 10px; font-size: 0.8em; }
+
+        .ميزات { list-style: none; padding: 0; text-align: right; font-size: 0.9em; }
+        .ميزات li { padding: 5px 0; border-bottom: 1px solid #f9f9f9; }
+        .ميزات li::before { content: "🐾 "; }
+        
+        .حجز { background: var(--فرع); color: white; padding: 8px 20px; border-radius: 15px; text-decoration: none; display: inline-block; margin-top: 10px; font-weight: bold; }
+        
+        footer { background: var(--أصل); color: white; text-align: center; padding: 30px 20px; margin-top: 30px; }
+        footer a { color: white; text-decoration: none; margin: 0 10px; font-weight: bold; transition: 0.3s; }
+
+        .روابط-التواصل a:hover { 
+            color: var(--أزرق) !important; 
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <a href="index.html"><img src="images/logo.png" class="شعار"></a>
+    <h1>حزم الخدمات</h1>
+</header>
+<nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="rooms.html">المرافق</a>
+    <a href="spa.html">صالة الحلاقة</a>
+    <a href="vet.html">البيطرة</a>
+    <a href="outdoor.html">الأنشطة</a>
+    <a href="packages.html" style="background: var(--فرع); color: white;">الحزم</a>
+    <a href="custom.html">المخصصة</a>
+    <a href="contact.html">اتصل بنا</a>
+    <a href="booking.html" class="نشط">الحجز</a>
+</nav>
+<div class="تحكم">
+    <button onclick="تبديل_الصوت()">🔊</button>
+    <button onclick="حجم(2)">A+</button>
+    <button onclick="حجم(-2)">A-</button>
+    <button onclick="تبديل_القراءة()">📖</button>
+</div>
+<section class="شبكة" id="منطقة_النص">
+    <div class="بطاقة">
+        <h3>حزمة اليوم</h3>
+        <ul class="ميزات">
+            <li>تمشيتان</li>
+            <li>لعب حر</li>
+            <li>حفر رمل</li>
+        </ul>
+        <a href="booking.html" class="حجز">حجز</a>
+    </div>
+    <div class="بطاقة مميزة">
+        <div class="شارة">الأكثر طلباً</div>
+        <h3>المميزة</h3>
+        <ul class="ميزات">
+            <li>4 أنشطة</li>
+            <li>صور وفيديو</li>
+            <li>وجبات VIP</li>
+        </ul>
+        <a href="booking.html" class="حجز">حجز</a>
+    </div>  
+    <div class="بطاقة">
+        <h3>الكلاسيكية</h3>
+        <ul class="ميزات">
+            <li>3 تمشيات</li>
+            <li>حلاقة</li>
+            <li>استرخاء</li>
+        </ul>
+        <a href="booking.html" class="حجز">حجز</a>
+    </div>
+</section>
+<audio id="ملف_الصوت"><source src="audio/welcome.mp3" type="audio/mpeg"></audio>
+<footer>
+   <p>تابعنا على مواقع التواصل الاجتماعي</p>
+    <div class="روابط-التواصل">
+        <a href="https://facebook.com" target="_blank">Facebook</a>
+        <a href="https://instagram.com" target="_blank">Instagram</a>
+        <a href="https://twitter.com" target="_blank">Twitter</a>
+        <a href="https://whatsapp.com" target="_blank">WhatsApp</a>
+    </div>
+    <p>© 2026 Loving Homes - جميع الحقوق محفوظة</p>
+</footer>
+<script>
+    let حجم_الخط = 16;
+    
+    function حجم(v) { 
+        حجم_الخط += v; 
+        document.body.style.fontSize = حجم_الخط + "px"; 
+    }
+    function تبديل_الصوت() {
+        let ملف = document.getElementById("ملف_الصوت");
+        if (ملف.paused) {
+            ملف.play();
+        } else {
+            ملف.pause();
+            ملف.currentTime = 0;
+        }
+    }
+    function تبديل_القراءة() {
+        if (window.speechSynthesis.speaking) {
+            window.speechSynthesis.cancel();
+        } else {
+            let نص_للقراءة = document.getElementById("منطقة_النص").innerText;
+            let قراءة = new SpeechSynthesisUtterance(نص_للقراءة);
+            قراءة.lang = "ar-SA";
+            window.speechSynthesis.speak(قراءة);
+        }
+    }
+</script>
+</body>
+</html>

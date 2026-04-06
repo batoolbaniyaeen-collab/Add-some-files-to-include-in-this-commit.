@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوفينج هومز - الرئيسية</title>
+    <style>
+        :root { --اللون-الأصلي: #2c3e50; --اللون-الفرعي: #3498db; --لون-الخلفية: #f4f7f6; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: var(--لون-الخلفية); font-size: 16px; transition: 0.3s; }
+        
+        .رأس-الصفحة { 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1350&q=80') center/cover;
+            color: white; padding: 100px 20px; text-align: center; 
+        }
+        .الشعار { width: 150px; cursor: pointer; transition: 0.3s; }
+        .الشعار:hover { transform: scale(1.1); }
+
+        .شريط-التنقل { 
+            background: white; padding: 15px; position: sticky; top: 0; 
+            display: flex; justify-content: center; flex-wrap: wrap; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 1000; 
+        }
+        .شريط-التنقل a { text-decoration: none; color: var(--اللون-الأصلي); font-weight: bold; margin: 5px 15px; padding: 8px 15px; border-radius: 20px; transition: 0.3s; }
+        .شريط-التنقل a:hover { background: var(--اللون-الفرعي); color: white; }
+        .زر-الحجز { background: linear-gradient(135deg, #3498db, #1abc9c); color: white !important; }
+
+        .قسم-الفيديو { text-align: center; background: #000; padding: 40px 0; }
+        .قسم-الفيديو video { width: 80%; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+
+        .أدوات-جانبية { position: fixed; left: 15px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 1000; }
+        .أدوات-جانبية button { background: var(--اللون-الفرعي); color: white; border: none; padding: 12px; border-radius: 50%; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: 0.3s; }
+        .أدوات-جانبية button:hover { background: var(--اللون-الأصلي); transform: scale(1.1); }
+
+        .المحتوى-الرئيسي { padding: 60px 20px; max-width: 1000px; margin: 0 auto; }
+        .بطاقة { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .صورة-كبيرة { width: 100%; height: 450px; object-fit: cover; }
+        .النص-الداخلي { padding: 40px; text-align: right; } 
+        h2 { color: var(--اللون-الأصلي); border-right: 6px solid var(--اللون-الفرعي); padding-right: 15px; }
+
+        .تذييل-الصفحة { 
+            background: #2c3e50; 
+            color: white; 
+            text-align: center; 
+            padding: 30px 20px; 
+            margin-top: 40px; 
+        }
+        .تذييل-الصفحة a { 
+            color: white; 
+            text-decoration: none; 
+            margin: 0 10px; 
+            font-weight: bold; 
+            transition: 0.3s; 
+        }
+        .تذييل-الصفحة a:hover { color: var(--اللون-الفرعي); }
+        .تذييل-الصفحة p { margin: 10px 0; }
+    </style>
+</head>
+<body onload="alert('مرحباً بك في لوفينج هومز! 🐾 نتمنى لك جولة سعيدة في موقعنا.')">
+<header class="رأس-الصفحة">
+    <a href="index.html"><img src="images/logo.png" class="الشعار"></a>
+    <h1>لوفينج هومز - Loving Homes</h1>
+    <p>فندق الكلاب الأكثر تطوراً في هونج كونج</p>
+</header>
+<nav class="شريط-التنقل">
+    <a href="index.html" style="background:var(--اللون-الفرعي); color:white;">الرئيسية</a>
+    <a href="rooms.html">الغرف</a>
+    <a href="spa.html">صالة الحلاقة</a>
+    <a href="vet.html">البيطرة</a>
+    <a href="outdoor.html">الأنشطة</a>
+    <a href="packages.html">الحزم</a>
+    <a href="custom.html">المخصصة</a>
+    <a href="contact.html">اتصل بنا</a>
+    <a href="booking.html" class="زر-الحجز">حجز</a>
+</nav>
+<div class="قسم-الفيديو">
+    <video controls><source src="videos/doghotel.mp4" type="video/mp4"></video>
+</div>
+<div class="أدوات-جانبية">
+    <button onclick="تبديل_الصوت()">🔊</button>
+    <button onclick="تكبير_الخط()">A+</button>
+    <button onclick="تصغير_الخط()">A-</button>
+    <button onclick="تبديل_القراءة()">📖</button>
+</div>
+<audio id="صوت_الترحيب"><source src="audio/welcome.mp3" type="audio/mpeg"></audio>
+<section class="المحتوى-الرئيسي" id="منطقة_النص">
+    <div class="بطاقة">
+        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1000&q=80" class="صورة-كبيرة">
+        <div class="النص-الداخلي">
+            <h2>مرحباً بكم في لوفينج هومز</h2>
+            <p>نحن فندق رائد للكلاب في هونج كونج، نوفر بيئة آمنة ومريحة للحيوانات الأليفة. نقدم خدمات الإقامة والرعاية والأنشطة اليومية باستخدام أحدث التقنيات لضمان أفضل تجربة للكلاب وأصحابها.</p>
+        </div>
+    </div>
+</section>
+<footer class="تذييل-الصفحة">
+    <p>تابعنا على مواقع التواصل الاجتماعي</p>
+    <div class="روابط-التواصل">
+        <a href="https://facebook.com" target="_blank">Facebook</a>
+        <a href="https://instagram.com" target="_blank">Instagram</a>
+        <a href="https://twitter.com" target="_blank">Twitter</a>
+        <a href="https://whatsapp.com" target="_blank">WhatsApp</a>
+    </div>
+    <p>© 2026 Loving Homes - جميع الحقوق محفوظة</p>
+</footer>
+<script>
+    let حجم_الخط = 16;
+    function تبديل_الصوت() {
+        let صوت = document.getElementById("صوت_الترحيب");
+        if (صوت.paused) {
+            صوت.play();
+        } else {
+            صوت.pause();
+            صوت.currentTime = 0;
+        }
+    }
+    function تبديل_القراءة() {
+        if (window.speechSynthesis.speaking) {
+            window.speechSynthesis.cancel();
+        } else {
+            let نص = document.getElementById("منطقة_النص").innerText;
+            let قراءة = new SpeechSynthesisUtterance(نص);
+            قراءة.lang = "ar-SA";
+            window.speechSynthesis.speak(قراءة);
+        }
+    }
+    function تكبير_الخط() {
+        حجم_الخط += 2;
+        document.body.style.fontSize = حجم_الخط + "px";
+    }
+    function تصغير_الخط() {
+        حجم_الخط -= 2;
+        document.body.style.fontSize = حجم_الخط + "px";
+    }
+</script>
+</body>
+</html>
